@@ -1,0 +1,89 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+
+    <form action="/add" method="POST">
+
+        <div>
+            <label> Name </label>
+            <input type="text" placeholder="Enter Name" required name = "name">
+        </div>
+
+        <div>
+            <label> Email</label>
+            <input type="email" placeholder="Enter Email"  required name = "email" >
+        </div>
+
+        <button type="submit"> Add Data </button>
+
+    </form>
+
+   
+
+
+    <table border = "1">
+
+        <tr>
+            <th> Id </th>
+            <th> Name </th>
+            <th> Email </th>
+            <th> Update </th>
+            <th> Delete </th>
+        </tr>
+
+
+        {% for data in stud_data %}
+
+        <tr>
+
+            <td>{{ data.id }} </td>
+
+            <td>{{ data.name }} </td>
+
+            <td>{{ data.email }} </td>
+
+        <td>
+
+                
+    <form action="/update/{{ data.id }}" method="POST">
+
+        <div>
+            <label> Name </label>
+            <input type="text" placeholder="Enter Name" required  name = "name" value = {{ data.name }}>
+        </div>
+
+        <div>
+            <label> Email</label>
+            <input type="email" placeholder="Enter Email"  required name = "email"  value = {{ data.email }}>
+        </div>
+
+        <button type="submit"> Update Data  </button>
+
+    </form>
+
+    <a href="/delete/{{ data.id }}"> Delete </a>
+
+        
+            
+            </td>
+
+        </tr>
+
+        {% endfor  %}
+
+    </table>
+
+
+
+    
+</body>
+</html>
